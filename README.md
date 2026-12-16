@@ -46,10 +46,6 @@ Data comes from the free [ip.sb](https://ip.sb) and
 Useful when you self-host a proxy/VPN node and want to know whether
 platforms will treat your traffic as a normal home connection.
 
-## Examples
-
-Runnable examples with real output live in [`examples/`](examples/).
-
 ## License
 
 MIT

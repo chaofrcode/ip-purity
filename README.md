@@ -1,5 +1,19 @@
 # ip-purity 🔍
 
+[![CI](https://github.com/chaofrcode/ip-purity/actions/workflows/ci.yml/badge.svg)](https://github.com/chaofrcode/ip-purity/actions/workflows/ci.yml) ![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
+> 查你的出口 IP 是住宅宽带还是机房 IP，会不会被平台当成代理标记，一条命令出纯净度分数。
+>
+> Check whether your exit IP looks residential or datacenter, and whether platforms may flag it as a proxy.
+
+**快速开始 / Quick start**（Python 3.9+，零依赖 / zero dependencies）：
+
+```bash
+git clone https://github.com/chaofrcode/ip-purity.git && cd ip-purity && python3 ip_purity.py
+```
+
+---
+
 Is your exit IP residential, datacenter, or flagged as a proxy?
 One command, zero dependencies, no API key.
 

@@ -67,9 +67,11 @@ def score(info: dict) -> tuple[int, list[str]]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(
+        description=__doc__.splitlines()[0],
+        epilog="Examples: python3 ip_purity.py   |   python3 ip_purity.py 8.8.8.8 --json")
     parser.add_argument("ip", nargs="?", help="IP to check (default: your exit IP)")
-    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--json", action="store_true", help="output JSON")
     args = parser.parse_args()
 
     info = lookup(args.ip)

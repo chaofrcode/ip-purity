@@ -1,6 +1,6 @@
 # ip-purity 🔍
 
-![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
+![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green) [![CI](https://github.com/chaofrcode/ip-purity/actions/workflows/ci.yml/badge.svg)](https://github.com/chaofrcode/ip-purity/actions/workflows/ci.yml)
 
 > 查你的出口 IP 是住宅宽带还是机房 IP，会不会被平台当成代理标记，一条命令出纯净度分数。
 >
@@ -45,6 +45,10 @@ Data comes from the free [ip.sb](https://ip.sb) and
 
 Useful when you self-host a proxy/VPN node and want to know whether
 platforms will treat your traffic as a normal home connection.
+
+## Examples
+
+Runnable examples with real output live in [`examples/`](examples/).
 
 ## License
 

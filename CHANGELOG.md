@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.0 — 2026-12-17
+
+- `--explain` prints the full scoring table; `--demo` fake-data mode; `--version`
+- Unit tests for the scoring heuristic (`tests/`)
+- One-command try via raw file download in README
+
 ## v0.1.0 — 2026-12-13
 
 First public release. / 首个公开版本。

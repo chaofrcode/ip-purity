@@ -9,7 +9,8 @@
 **快速开始 / Quick start**（Python 3.9+，零依赖 / zero dependencies）：
 
 ```bash
-git clone https://github.com/chaofrcode/ip-purity.git && cd ip-purity && python3 ip_purity.py
+curl -O https://raw.githubusercontent.com/chaofrcode/ip-purity/main/ip_purity.py && python3 ip_purity.py
+# or: git clone https://github.com/chaofrcode/ip-purity.git && cd ip-purity && python3 ip_purity.py --demo
 ```
 
 ---
@@ -21,6 +22,8 @@ One command, zero dependencies, no API key.
 python3 ip_purity.py            # your own exit IP
 python3 ip_purity.py 8.8.8.8    # any IP
 python3 ip_purity.py --json     # machine-readable
+python3 ip_purity.py --explain  # full scoring table
+python3 ip_purity.py --demo     # fake data, no network
 ```
 
 ```

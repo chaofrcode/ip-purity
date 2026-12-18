@@ -66,15 +66,53 @@ def score(info: dict) -> tuple[int, list[str]]:
     return max(points, 0), notes
 
 
+VERSION = "0.2.0"
+
+# (signal, points) — the whole scoring table, shown by --explain.
+# Transparent heuristic, not a fraud database.
+SCORING = [
+    ("ASN belongs to a known cloud/datacenter (AWS, GCP, Azure, Hetzner, ...)", -45),
+    ("ip-api flags the range as hosting/datacenter", -30),
+    ("ip-api flags the IP as proxy/VPN", -25),
+    ("mobile carrier range (noted, no deduction)", 0),
+    ("no signals at all (looks residential)", 0),
+]
+
+DEMO_INFO = {
+    "ip": "203.0.113.7",
+    "sb": {"country": "United States", "region": "California",
+           "city": "Los Angeles", "isp": "Example Broadband",
+           "asn": 64500, "asn_organization": "Example Broadband"},
+    "api": {"org": "Example Broadband", "hosting": False,
+            "proxy": False, "mobile": False},
+}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description=__doc__.splitlines()[0],
-        epilog="Examples: python3 ip_purity.py   |   python3 ip_purity.py 8.8.8.8 --json")
+        epilog="Examples: python3 ip_purity.py   |   python3 ip_purity.py 8.8.8.8 --json"
+               "   |   python3 ip_purity.py --demo   |   python3 ip_purity.py --explain")
     parser.add_argument("ip", nargs="?", help="IP to check (default: your exit IP)")
     parser.add_argument("--json", action="store_true", help="output JSON")
+    parser.add_argument("--demo", action="store_true",
+                        help="fake data, no network (safe to screenshot)")
+    parser.add_argument("--explain", action="store_true",
+                        help="print the full scoring table and exit")
+    parser.add_argument("--version", action="version", version=f"ip-purity {VERSION}")
     args = parser.parse_args()
 
-    info = lookup(args.ip)
+    if args.explain:
+        print("Purity score starts at 100. Deductions:")
+        for signal, points in SCORING:
+            print(f"  {points:+4d}  {signal}")
+        print("Verdict: >=80 clean, 50-79 mixed, <50 datacenter-like.")
+        print("Transparent heuristic, not a fraud database.")
+        return 0
+
+    info = DEMO_INFO if args.demo else lookup(args.ip)
+    if args.demo and not args.json:
+        print("DEMO MODE - fake data, no network")
     points, notes = score(info)
     sb, api = info["sb"], info["api"]
     verdict = ("clean" if points >= 80 else

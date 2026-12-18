@@ -1,0 +1,41 @@
+$ python3 ip_purity.py --demo
+DEMO MODE - fake data, no network
+IP        203.0.113.7
+Location  United States California Los Angeles
+ISP       Example Broadband (ASN 64500 Example Broadband)
+Purity    100/100 — clean
+  · no datacenter/proxy signals — looks residential
+
+$ python3 ip_purity.py --demo --json
+{
+  "ip": "203.0.113.7",
+  "score": 100,
+  "verdict": "clean",
+  "notes": [
+    "no datacenter/proxy signals — looks residential"
+  ],
+  "geoip": {
+    "country": "United States",
+    "region": "California",
+    "city": "Los Angeles",
+    "isp": "Example Broadband",
+    "asn": 64500,
+    "asn_organization": "Example Broadband"
+  },
+  "ip_api": {
+    "org": "Example Broadband",
+    "hosting": false,
+    "proxy": false,
+    "mobile": false
+  }
+}
+
+$ python3 ip_purity.py --explain
+Purity score starts at 100. Deductions:
+   -45  ASN belongs to a known cloud/datacenter (AWS, GCP, Azure, Hetzner, ...)
+   -30  ip-api flags the range as hosting/datacenter
+   -25  ip-api flags the IP as proxy/VPN
+    +0  mobile carrier range (noted, no deduction)
+    +0  no signals at all (looks residential)
+Verdict: >=80 clean, 50-79 mixed, <50 datacenter-like.
+Transparent heuristic, not a fraud database.

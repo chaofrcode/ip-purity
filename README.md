@@ -6,32 +6,48 @@
 >
 > Check whether your exit IP looks residential or datacenter, and whether platforms may flag it as a proxy.
 
-**快速开始 / Quick start**（Python 3.9+，零依赖 / zero dependencies）：
+**三步上手 / Quick start in 3 steps**（Python 3.9+，零依赖、无需 API key / zero dependencies, no API key）：
 
 ```bash
-curl -O https://raw.githubusercontent.com/chaofrcode/ip-purity/main/ip_purity.py && python3 ip_purity.py
-# or: git clone https://github.com/chaofrcode/ip-purity.git && cd ip-purity && python3 ip_purity.py --demo
+# 1. 下载单文件 / download the single file
+curl -O https://raw.githubusercontent.com/chaofrcode/ip-purity/main/ip_purity.py
+# 2. 先看假数据演示，不联网 / try the fake-data demo first (no network)
+python3 ip_purity.py --demo
+# 3. 查你自己的出口 IP / check your own exit IP
+python3 ip_purity.py
 ```
 
----
+**终端演示 / Terminal demo**（`--demo` 真实输出，假数据 / real `--demo` output, fake data；完整记录见 [`examples/demo-output.txt`](examples/demo-output.txt)）：
 
-Is your exit IP residential, datacenter, or flagged as a proxy?
-One command, zero dependencies, no API key.
-
-```bash
-python3 ip_purity.py            # your own exit IP
-python3 ip_purity.py 8.8.8.8    # any IP
-python3 ip_purity.py --json     # machine-readable
-python3 ip_purity.py --explain  # full scoring table
-python3 ip_purity.py --demo     # fake data, no network
-```
-
-```
+```console
+$ python3 ip_purity.py --demo
+DEMO MODE - fake data, no network
 IP        203.0.113.7
 Location  United States California Los Angeles
-ISP       Example Broadband (ASN 64500)
+ISP       Example Broadband (ASN 64500 Example Broadband)
 Purity    100/100 — clean
   · no datacenter/proxy signals — looks residential
+```
+
+**示例输入/输出 / Sample input & output**：
+
+```bash
+python3 ip_purity.py 8.8.8.8    # any IP / 查任意 IP
+python3 ip_purity.py --json     # machine-readable / JSON 输出
+python3 ip_purity.py --explain  # full scoring table / 完整扣分表
+```
+
+机房 IP 的输出长这样（`8.8.8.8` 实测，见 [`examples/`](examples/)）/ A datacenter IP looks like this:
+
+```
+IP        8.8.8.8
+Location  United States California Mountain View
+ISP       Google (ASN 15169 Google LLC)
+Org       Google Public DNS
+Purity    0/100 — datacenter-like
+  · ASN 15169 is Google (datacenter)
+  · ip-api flags this range as hosting/datacenter
+  · ip-api flags this IP as proxy/VPN
 ```
 
 ## How the score works

@@ -1,5 +1,9 @@
 # Examples / 示例
 
+Full fake-data terminal transcript (`--demo`, `--demo --json`, `--explain`):
+[`demo-output.txt`](demo-output.txt) — regenerate any time with
+`python3 ip_purity.py --demo`, no network needed.
+
 Check any IP — here Google's public DNS, a textbook datacenter IP:
 
 ```bash

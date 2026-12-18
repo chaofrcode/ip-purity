@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- README first screen: 3-step quickstart + terminal demo + sample in/out
+- `examples/demo-output.txt`: recorded `--demo` / `--demo --json` / `--explain` transcript (fake data)
+
 ## v0.2.0 — 2026-12-17
 
 - `--explain` prints the full scoring table; `--demo` fake-data mode; `--version`

@@ -46,6 +46,24 @@ Data comes from the free [ip.sb](https://ip.sb) and
 Useful when you self-host a proxy/VPN node and want to know whether
 platforms will treat your traffic as a normal home connection.
 
+## Examples
+
+Runnable examples with real output live in [`examples/`](examples/).
+
+## 与替代方案对比 / How it compares
+
+| | ip-purity | ip.sb / ip-api 网页 | 付费风控数据库 |
+|---|---|---|---|
+| 形式 | 一条命令+分数+原因 | 网页查字段，自己判断 | API/订阅 |
+| 透明度 | 扣分规则全公开 | 原始字段 | 黑盒 |
+| 成本 | 免费，无 key | 免费 | 付费 |
+| 适合 | 自建节点自查 | 偶尔查一次 | 企业风控 |
+
+分数是启发式自查，不是平台风控结论；要权威判定请用付费库。
+
+## 相关工具 / Related
+[estate-doctor](https://github.com/chaofrcode/estate-doctor) · [vless-link](https://github.com/chaofrcode/vless-link) · [clash-node-check](https://github.com/chaofrcode/clash-node-check) · YouTube [Pipa工具实测](https://www.youtube.com/@PipaTools)
+
 ## License
 
 MIT
